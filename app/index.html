@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Replaced by `flutter build web --base-href /app/`. -->
+  <base href="/app/">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="Split bills with friends - scan receipts, assign items, settle up.">
+  <meta name="robots" content="noindex">
+
+  <!-- Full screen on iPhones; the app keeps clear of the notch with SafeArea. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#5B4BF5">
+
+  <!-- "Add to Home Screen" on iPhone -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Splitsy">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <link rel="icon" type="image/png" href="favicon.png"/>
+  <title>Splitsy</title>
+  <link rel="manifest" href="manifest.json">
+  <style>
+    html, body { margin: 0; height: 100%; background: #5B4BF5; }
+    #splash { position: fixed; inset: 0; display: grid; place-items: center; }
+    #splash img { width: 96px; height: 96px; border-radius: 24px; box-shadow: 0 8px 30px rgba(0,0,0,.25); }
+  </style>
+</head>
+<body>
+  <div id="splash"><img src="icons/Icon-192.png" alt="Splitsy"></div>
+  <!-- Receipt reading in the browser (Tesseract), loaded only when scanning. -->
+  <script src="ocr.js" defer></script>
+  <script src="ocr_paddle.js" defer></script>
+  <!-- PDF receipts; pdf.js itself is loaded only when a PDF is picked. -->
+  <script src="pdf_pages.js" defer></script>
+  <script>
+    window.addEventListener('flutter-first-frame', () => document.getElementById('splash')?.remove());
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>

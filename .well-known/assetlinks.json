@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "my.splitsy.app",
+      "sha256_cert_fingerprints": [
+        "EE:95:C9:05:FA:84:F2:9A:E4:12:03:27:78:82:66:7D:D5:02:42:E6:3D:64:49:45:BF:B2:8C:CD:4E:21:B9:B1"
+      ]
+    }
+  }
+]
